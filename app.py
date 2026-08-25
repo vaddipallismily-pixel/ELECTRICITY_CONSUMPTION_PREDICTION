@@ -17,7 +17,13 @@ st.set_page_config(
 # ============================================================
 # LOAD MODEL AND PREPROCESSOR
 # ============================================================
+import sklearn.compose._column_transformer as _ct
 
+if not hasattr(_ct, "_RemainderColsList"):
+    class _RemainderColsList(list):
+        pass
+
+    _ct._RemainderColsList = _RemainderColsList
 @st.cache_resource
 def load_model():
     return joblib.load("xgboost_electricity_model.pkl")
