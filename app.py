@@ -946,17 +946,12 @@ elif page == "🧠 Model Insights":
 
     st.markdown("""
     <div class="info-card">
-        <p style="color:#cbd5e1;">
-        XGBoost is a machine-learning algorithm based on decision
-        trees. It builds multiple trees sequentially, with each new
-        tree helping improve the errors made by previous trees.
-        </p>
-
-        <p style="color:#cbd5e1;">
-        In this application, the model uses conditions such as
-        temperature, humidity, occupancy, time and calendar
-        information to estimate electricity consumption.
-        </p>
+    <p style="color:#cbd5e1;">
+    XGBoost is a machine-learning algorithm based on decision trees. It builds multiple trees sequentially, with each new tree helping improve the errors made by previous trees.
+    </p>
+    <p style="color:#cbd5e1;">
+    In this application, the model uses conditions such as temperature, humidity, occupancy, time and calendar information to estimate electricity consumption.
+    </p>
     </div>
     """, unsafe_allow_html=True)
 
