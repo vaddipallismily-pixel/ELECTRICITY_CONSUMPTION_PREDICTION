@@ -988,10 +988,11 @@ elif page == "🚨 Smart Alerts":
         latest_consumption = float(
             latest["Prediction (kWh)"]
         )
-
+        HIGH_CONSUMPTION_THRESHOLD = 8.0 
+        
         st.subheader("⚡ Current Consumption Status")
 
-        if latest_consumption >= 8:
+        if latest_consumption >= HIGH_CONSUMPTION_THRESHOLD:
 
             st.error(
                 f"🔴 HIGH CONSUMPTION — "
@@ -1078,11 +1079,25 @@ elif page == "🚨 Smart Alerts":
             )
 
         else:
-
-            st.success(
+             st.success(
                 "Electricity consumption is currently low."
             )
+        st.divider()
 
+ 
+        tariff = st.number_input(
+           "Enter electricity tariff (₹ per kWh)",
+            min_value=0.0,
+            value=7.0,
+            step=0.5
+            )
+
+        estimated_bill = latest_consumption * tariff
+
+        st.metric(
+            "Estimated Electricity Bill",
+            f"₹{estimated_bill:.2f}"
+            )
 # ============================================================
 # PREDICTION HISTORY
 # ============================================================
