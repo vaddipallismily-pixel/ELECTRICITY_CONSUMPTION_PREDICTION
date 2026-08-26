@@ -1098,12 +1098,42 @@ elif page == "🚨 Smart Alerts":
             "Estimated Electricity Bill",
             f"₹{estimated_bill:.2f}"
             )
-# ============================================================
+        st.subheader("🌱 Energy-Saving Recommendations")
+
+        if latest_consumption >= 8:
+         st.warning(
+          "⚡ High consumption detected. Reduce usage of heavy appliances "
+          "and avoid unnecessary electricity use during peak hours."
+          )
+        elif latest_consumption >= 5:
+          st.info(
+           "💡 Consumption is moderate. Switch off unused appliances and "
+           "use energy-efficient devices where possible."
+          )
+        else:
+          st.success(
+           "🌱 Great! Electricity consumption is low. Continue following "
+           "energy-saving practices."
+          )
+    
+        st.subheader("📥 Download Report")
+
+        report_df = history_df.copy()
+
+        report_csv = report_df.to_csv(index=False)
+
+        st.download_button(
+           label="📥 Download Electricity Report",
+           data=report_csv,
+           file_name="electricity_consumption_report.csv",
+           mime="text/csv"
+        )
+        
+#==============================================================
 # PREDICTION HISTORY
 # ============================================================
 
-elif page == "📋 Prediction History":
-
+if page == "📋 Prediction History":
     st.title("📋 Prediction History")
     st.write("View your previous electricity-consumption predictions.")
     st.divider()
